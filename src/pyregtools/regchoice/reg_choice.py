@@ -1501,7 +1501,92 @@ def lcurve_discrete(res_norms, sol_norms, plotit=False,
         plt.tight_layout()
     return idx[corner_idx]
 
+
 def _non_monotonicity_filtering(res_norms, sol_norms):
+    """
+    Remove non-monotonic points from a discrete L-curve.
+
+    Retains points for which the residual norm decreases and the solution
+    norm increases relative to the previously retained point.
+
+    Parameters
+    ----------
+    res_norms : ndarray, shape (npoints,)
+        Residual norms along the discrete regularization path.
+    sol_norms : ndarray, shape (npoints,)
+        Solution norms along the discrete regularization path.
+
+    Returns
+    -------
+    res_mono : ndarray
+        Residual norms of the retained points.
+    sol_mono : ndarray
+        Solution norms of the retained points.
+    idx : ndarray
+        Indices of the retained points in the original regularization path.
+    """
+    res_norms = np.asarray(res_norms)
+    sol_norms = np.asarray(sol_norms)
+    # Determine traversal direction
+    reverse = res_norms[-1] > res_norms[0]
+    # Always traverse from large to small residual
+    order = np.arange(len(res_norms))
+    if reverse:
+        order = order[::-1]
+    idx = [order[0]]
+    for k in order[1:]:
+        i = idx[-1]
+        if (res_norms[k] < res_norms[i] and sol_norms[k] > sol_norms[i]):
+            idx.append(k)
+    idx = np.asarray(idx)
+    res_mono = res_norms[idx]
+    sol_mono = sol_norms[idx]
+    return res_mono, sol_mono, idx
+    
+
+
+def _non_monotonicity_filtering00(res_norms, sol_norms):
+    """
+    Remove non-monotonic points from a discrete L-curve.
+
+    Retains points for which the residual norm decreases and the solution
+    norm increases relative to the previously retained point.
+
+    Parameters
+    ----------
+    res_norms : ndarray, shape (npoints,)
+        Residual norms along the discrete regularization path.
+    sol_norms : ndarray, shape (npoints,)
+        Solution norms along the discrete regularization path.
+
+    Returns
+    -------
+    res_mono : ndarray
+        Residual norms of the retained points.
+    sol_mono : ndarray
+        Solution norms of the retained points.
+    idx : ndarray
+        Indices of the retained points in the original regularization path.
+    """
+    res_norms = np.asarray(res_norms)
+    sol_norms = np.asarray(sol_norms)
+
+    # Sort from largest to smallest residual norm
+    order = np.argsort(-res_norms, kind="stable")
+    # Filter in the expected direction:
+    # residual decreases, solution norm increases
+    idx = [order[0]]
+    for k in order[1:]:
+        i = idx[-1]
+        if sol_norms[k] > sol_norms[i]:
+            idx.append(k)
+
+    idx = np.asarray(idx)
+    res_mono = res_norms[idx]
+    sol_mono = sol_norms[idx]
+    return res_mono, sol_mono, idx
+
+def _non_monotonicity_filtering0(res_norms, sol_norms):
     """
     Remove non-monotonic points from a discrete L-curve.
 

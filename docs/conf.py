@@ -22,6 +22,9 @@ extensions = [
     "numpydoc",
 ]
 
+# Use the saved notebook outputs without executing the code
+nb_execution_mode = "off"
+
 intersphinx_mapping = {
     "numpy": ("https://numpy.org/doc/stable/", None),
     "sklearn": ("https://scikit-learn.org/stable/", None),
@@ -38,6 +41,11 @@ numpydoc_show_class_members = False
 
 html_theme = "furo"
 html_static_path = ['_static']
+# Logo displayed in the documentation sidebar
+html_logo = "_static/LogoPyregtools.png"
+# Browser tab icon
+html_favicon = "_static/IconPyregtools.png"
+
 html_css_files = [
     "custom.css",
 ]
@@ -46,6 +54,8 @@ html_theme_options = {
     "source_repository": "https://github.com/eric-brandao/pyregtools/",
     "source_branch": "main",
     "source_directory": "docs/",
+    "navigation_with_keys": True,
+    "sidebar_hide_name": False,
 }
 
 html_title = "PyRegTools"

@@ -28,3 +28,8 @@ span.math {
     white-space: nowrap;
 }
 
+
+.sidebar-brand img {
+    max-width: 130px;
+    height: auto;
+}

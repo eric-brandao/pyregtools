@@ -284,7 +284,8 @@ def sklearn_ridge_c(A,b,lambd_value):
     x_lambda = x2[:A.shape[1]]+1j*x2[A.shape[1]:]
     return x_lambda
 
-def cvx_reg(A, b, lambd_value, is_lasso = False, is_complex = False):
+def cvx_reg(A, b, lambd_value, is_lasso = False, is_complex = False,
+            nonneg = False):
     """ Computes the Tikhonov regularized solution using `CVXPY <https://www.cvxpy.org/>`_.
     
     This solver can perform both Ridge or Lasso regressions. It also can deal with 
@@ -298,13 +299,15 @@ def cvx_reg(A, b, lambd_value, is_lasso = False, is_complex = False):
         \\left\\{
         \\|\\mathbf{A}\\mathbf{x} - \\mathbf{b}\\|_2^2
         +
-        \\lambda \\|\\mathbf{x}\\|_{\\mathcal{\\ell_n}}
+        \\lambda \\|\\mathbf{x}\\|_{\\mathcal{\\ell_n}}^{\\alpha}
         \\right\\},
 
     where :math:`\\|\\mathbf{x}\\|_{\\ell_n}` is either 
 
-    - :math:`\\|\\mathbf{x}\\|_{2}`: the :math:`\\ell_2` solution norm (Ridge regression) or,
-    - :math:`\\|\\mathbf{x}\\|_{1}`:  the :math:`\\ell_1` solution norm (Lasso sparse regression).
+    - :math:`\\|\\mathbf{x}\\|_{2}`: the :math:`\\ell_2` solution norm (Ridge regression);
+        in this case, :math:`\\alpha = 2`  or,
+    - :math:`\\|\\mathbf{x}\\|_{1}`:  the :math:`\\ell_1` solution norm (Lasso sparse regression);
+        in this case, :math:`\\alpha = 1`.
     
     Parameters
     ----------
@@ -322,6 +325,8 @@ def cvx_reg(A, b, lambd_value, is_lasso = False, is_complex = False):
             for a Lasso regression.
         is_complex : bool
             Whether the measurement is complex or not.
+        nonneg : bool
+            Whether the solution vector is nonnegative or has no restrictions.
 
     Returns
     -------
@@ -333,13 +338,15 @@ def cvx_reg(A, b, lambd_value, is_lasso = False, is_complex = False):
         lambd_value = 1.0
     if is_lasso:
         l_norm = 1
+        alpha = 1
     else:
         l_norm = 2
+        alpha = 2
     # Create variable to be solved for.
     m, l = A.shape
-    x = cvx.Variable(shape = l, complex = is_complex)      
+    x = cvx.Variable(shape = l, complex = is_complex, nonneg = nonneg)      
     # Form objective.
-    obj = cvx.Minimize(cvx.norm(A @ x - b, 2) + (lambd_value)*cvx.norm(x, l_norm))
+    obj = cvx.Minimize(cvx.norm(A @ x - b, 2)**2 + (lambd_value)*cvx.norm(x, l_norm)**alpha)
     # Form and solve problem.
     prob = cvx.Problem(obj)
     prob.solve();

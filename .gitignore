@@ -25,3 +25,6 @@ docs/_build/
 
 # matlab asv
 *.asv
+
+# documentation of notebooks
+/docs/_notebooks/
