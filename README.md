@@ -257,7 +257,7 @@ Questions, suggestions and bug reports can be submitted through the repository's
 
 If you use PyRegTools in your research, please cite the software.
 
-Citation metadata is provided in the [CITATION.cff](https://github.com/eric-brandao/pyregtools/blob/main/CITATION.cff) file. A formatted citation and BibTeX entry can also be obtained through the **Cite this repository** option on GitHub.
+Citation metadata is provided in the [CITATION.cff](https://github.com/eric-brandao/pyregtools/blob/master/CITATION.cff) file. A formatted citation and BibTeX entry can also be obtained through the **Cite this repository** option on GitHub.
 
 A permanent DOI and an associated scientific publication will be provided when available.
 

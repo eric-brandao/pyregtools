@@ -4,8 +4,7 @@ Citation
 If you use PyRegTools in your research, please cite the software.
 
 Citation metadata is provided in the
-`CITATION.cff file
-<https://github.com/eric-brandao/pyregtools/blob/main/CITATION.cff>`_
+`CITATION.cff file <https://github.com/eric-brandao/pyregtools/blob/master/CITATION.cff>`_
 in the GitHub repository.
 
 A formatted citation and BibTeX entry can also be obtained through
