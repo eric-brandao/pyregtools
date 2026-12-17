@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use PyRegTools in your research, please cite this software."
+title: "PyRegTools: Python tools for solving, regularizing and investigating discrete inverse problems"
+type: software
+
+authors:
+  - family-names: "Brandão"
+    given-names: "Eric"
+    affiliation: "Federal University of Santa Maria (UFSM)"
+    orcid: "https://orcid.org/0000-0002-7674-4407"
+
+version: "0.1.0"
+date-released: "2026-12-18"
+
+repository-code: "https://github.com/eric-brandao/pyregtools"
+url: "https://pyregtools.readthedocs.io/en/latest/"
+
+license: MIT
+
+abstract: >-
+  PyRegTools is a Python package for solving and investigating discrete
+  ill-posed inverse problems. It provides classical regularization
+  methods, automatic regularization parameter selection, iterative
+  solvers, convex optimization methods, and physically motivated
+  benchmark problems. The package supports research, numerical
+  experimentation, and education in inverse problems.
+
+keywords:
+  - inverse problems
+  - regularization
+  - scientific computing
+  - numerical methods
+  - parameter selection
+  - Python

@@ -9,6 +9,11 @@
 
 <h1 align="center">PyRegTools</h1>
 
+[![Python](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/eric-brandao/pyregtools/blob/main/LICENSE)
+[![Documentation](https://readthedocs.org/projects/pyregtools/badge/?version=latest)](https://pyregtools.readthedocs.io/en/latest/)
+[![PyPI](https://img.shields.io/pypi/v/pyregtools.svg)](https://pypi.org/project/pyregtools/)
+
 <p align="center">
   Python tools for solving, regularizing and investigating
   discrete inverse problems.
@@ -74,31 +79,33 @@ The package draws inspiration from the work of Per Christian Hansen, particularl
 
 PyRegTools requires Python 3.12 or later.
 
-To install the package from a local copy of the repository, navigate to its root directory and run:
+### Installation from PyPI
+
+The recommended way to install PyRegTools is through pip:
 
 ```bash
+pip install pyregtools
+```
+
+### Installation from source
+
+To install the latest development version, clone the GitHub repository:
+
+```bash
+git clone https://github.com/eric-brandao/pyregtools.git
+cd pyregtools
 pip install .
 ```
 
-For developers, the package can be installed in editable mode:
+### Development installation
+
+For developers and contributors, an editable installation is recommended:
 
 ```bash
-pip install -e .
+pip install -e ".[dev]"
 ```
 
-The main dependencies are NumPy, SciPy, Matplotlib, scikit-learn and CVXPY.
-
-Optional dependencies for testing and building the documentation can be installed using:
-
-```bash
-pip install -e ".[test,docs]"
-```
-
-To explore the accompanying notebooks, install JupyterLab:
-
-```bash
-pip install jupyterlab
-```
+The required dependencies are installed automatically by pip.
 
 ## Quick start
 
@@ -201,9 +208,13 @@ This modular organization allows users to combine individual functionalities acc
 
 ## Documentation
 
-PyRegTools includes API documentation describing the available classes, functions, mathematical formulations, input parameters and return values.
+The complete PyRegTools documentation is available at:
 
-The accompanying notebooks and standalone examples provide practical demonstrations of the main functionalities.
+**https://pyregtools.readthedocs.io/en/latest/**
+
+The documentation includes installation instructions, an API reference, mathematical descriptions of the implemented methods, and a collection of Jupyter notebook tutorials covering physically motivated inverse problems.
+
+Standalone Python examples and the original Jupyter notebooks are also available in the GitHub repository.
 
 ## Testing and numerical validation
 
@@ -244,9 +255,11 @@ Questions, suggestions and bug reports can be submitted through the repository's
 
 ## Citation
 
-If you use PyRegTools in your research, please acknowledge the software and reference the repository.
+If you use PyRegTools in your research, please cite the software.
 
-Formal citation information will be provided with the publication release.
+Citation metadata is provided in the [CITATION.cff](https://github.com/eric-brandao/pyregtools/blob/main/CITATION.cff) file. A formatted citation and BibTeX entry can also be obtained through the **Cite this repository** option on GitHub.
+
+A permanent DOI and an associated scientific publication will be provided when available.
 
 ## References
 

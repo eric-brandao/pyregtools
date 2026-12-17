@@ -87,6 +87,7 @@ where = ["src"]
 [project.urls]
 Homepage = "https://github.com/eric-brandao/pyregtools"
 Repository = "https://github.com/eric-brandao/pyregtools"
-# Issues = "https://github.com/eric-brandao/pyregtools/issues"
-# Documentation = "YOUR_READ_THE_DOCS_URL"
+Documentation = "https://pyregtools.readthedocs.io/en/latest/"
+Issues = "https://github.com/eric-brandao/pyregtools/issues"
+Changelog = "https://github.com/eric-brandao/pyregtools/blob/main/CHANGELOG.md"
 
