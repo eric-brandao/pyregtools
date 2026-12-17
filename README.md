@@ -3,7 +3,7 @@
 **Python tools for solving, regularizing and investigating discrete inverse problems.**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/eric-brandao/pyregtools/main/assets/LogoPyregtools.png"
+  <img src="https://raw.githubusercontent.com/eric-brandao/pyregtools/master/assets/LogoPyregtools.png"
        alt="PyRegTools logo" width="220">
 </p>
 
