@@ -51,7 +51,7 @@ def test_cgls_cplx():
     #setup toy problem
     problem = SoundField2D(c0 = 340, freq = 2000) 
     problem.set_mic_array(x_len = 0.3, z_len = 0.3, n_x = 15, n_z = 15)
-    problem.smooth_sf(factor = -2)
+    problem.smooth_sf(q = -2)
     problem.add_noise(snr = 30, seed = 0)
     # Run CGLS solver - 8 iterations is optimal in this particular case
     problem.get_sens_mtx(nwaves = 180)
@@ -61,7 +61,7 @@ def test_cgls_cplx():
     # Create a reference sound field
     ref = SoundField2D(c0 = 340, freq = problem.freq) # instantiate
     ref.set_mic_array(x_len = 0.5, z_len = 0.5, n_x = 50, n_z = 50)
-    ref.smooth_sf(factor = -2)
+    ref.smooth_sf(q = -2)
     # NMSE
     nmse_val = nmse_fun(x_meas=p_recon, x_ref = ref.b_true)
     assert nmse_val < 5e-4
@@ -156,7 +156,7 @@ def test_landweber_cplx():
     #setup toy problem
     problem = SoundField2D(c0 = 340, freq = 2000) 
     problem.set_mic_array(x_len = 0.3, z_len = 0.3, n_x = 15, n_z = 15)
-    problem.smooth_sf(factor = -2)
+    problem.smooth_sf(q = -2)
     problem.add_noise(snr = 30, seed = 0)
     # Run CGLS solver - 8 iterations is optimal in this particular case
     problem.get_sens_mtx(nwaves = 180)
@@ -169,7 +169,7 @@ def test_landweber_cplx():
     # Create a reference sound field
     ref = SoundField2D(c0 = 340, freq = problem.freq) # instantiate
     ref.set_mic_array(x_len = 0.5, z_len = 0.5, n_x = 50, n_z = 50)
-    ref.smooth_sf(factor = -2)
+    ref.smooth_sf(q = -2)
     # NMSE
     nmse_val = nmse_fun(x_meas=p_recon, x_ref = ref.b_true)
     assert nmse_val < 5e-4
@@ -217,7 +217,7 @@ def test_landweber_cimmino_cplx():
     #setup toy problem
     problem = SoundField2D(c0 = 340, freq = 2000) 
     problem.set_mic_array(x_len = 0.3, z_len = 0.3, n_x = 15, n_z = 15)
-    problem.smooth_sf(factor = -2)
+    problem.smooth_sf(q = -2)
     problem.add_noise(snr = 30, seed = 0)
     # Run CGLS solver - 8 iterations is optimal in this particular case
     problem.get_sens_mtx(nwaves = 180)
@@ -236,7 +236,7 @@ def test_landweber_cimmino_cplx():
     # Create a reference sound field
     ref = SoundField2D(c0 = 340, freq = problem.freq) # instantiate
     ref.set_mic_array(x_len = 0.5, z_len = 0.5, n_x = 50, n_z = 50)
-    ref.smooth_sf(factor = -2)
+    ref.smooth_sf(q = -2)
     # NMSE
     nmse_val = nmse_fun(x_meas=p_recon, x_ref = ref.b_true)
     assert nmse_val < 5e-4
@@ -285,7 +285,7 @@ def test_art_cplx():
     #setup toy problem
     problem = SoundField2D(c0 = 340, freq = 2000) 
     problem.set_mic_array(x_len = 0.3, z_len = 0.3, n_x = 15, n_z = 15)
-    problem.smooth_sf(factor = -2)
+    problem.smooth_sf(q = -2)
     problem.add_noise(snr = 30, seed = 0)
     # Run CGLS solver - 8 iterations is optimal in this particular case
     problem.get_sens_mtx(nwaves = 180)
@@ -296,7 +296,7 @@ def test_art_cplx():
     # Create a reference sound field
     ref = SoundField2D(c0 = 340, freq = problem.freq) # instantiate
     ref.set_mic_array(x_len = 0.5, z_len = 0.5, n_x = 50, n_z = 50)
-    ref.smooth_sf(factor = -2)
+    ref.smooth_sf(q = -2)
     # NMSE
     nmse_val = nmse_fun(x_meas=p_recon, x_ref = ref.b_true)
     assert nmse_val < 5e-4

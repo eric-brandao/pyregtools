@@ -3,7 +3,8 @@
 **Python tools for solving, regularizing and investigating discrete inverse problems.**
 
 <p align="center">
-  <img src="assets/LogoPyregtools.png" alt="PyRegTools logo" width="220">
+  <img src="https://raw.githubusercontent.com/eric-brandao/pyregtools/main/assets/LogoPyregtools.png"
+       alt="PyRegTools logo" width="220">
 </p>
 
 <h1 align="center">PyRegTools</h1>
@@ -258,3 +259,13 @@ Formal citation information will be provided with the publication release.
 The development of PyRegTools has been motivated by research and teaching activities in inverse problems and acoustical engineering at the Federal University of Santa Maria (UFSM), Brazil.
 
 The author acknowledges the work of Per Christian Hansen and other researchers whose contributions to the theory and numerical treatment of discrete inverse problems have provided the mathematical foundations for many of the methods implemented in this package.
+
+## License
+
+PyRegTools is distributed under the MIT License.
+See [LICENSE](LICENSE) for details.
+
+Third-party images included in the package retain their
+original licenses. Attribution and licensing information
+are provided in
+[src/pyregtools/data/photo_lic.txt](src/pyregtools/data/photo_lic.txt).

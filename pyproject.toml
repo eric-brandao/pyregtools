@@ -1,22 +1,57 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyregtools"
 version = "0.1.0"
-description = "Python tools for regularized discrete inverse problems"
+description = "Python tools for solving, regularizing and investigating discrete inverse problems"
 readme = "README.md"
 requires-python = ">=3.12"
+
+authors = [
+    {name = "Eric Brandão"},
+]
+
+license = "MIT AND CC-BY-4.0"
+
+license-files = [
+    "LICENSE",
+    "src/pyregtools/data/photo_lic.txt",
+]
+
+keywords = [
+    "inverse problems",
+    "regularization",
+    "Tikhonov",
+    "singular value decomposition",
+    "parameter selection",
+    "numerical methods",
+    "scientific computing",
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Operating System :: OS Independent",
+]
+
 dependencies = [
     "numpy",
     "scipy",
     "matplotlib",
     "scikit-learn",
     "cvxpy",
+    "pillow",
 ]
 
 [project.optional-dependencies]
+
 test = [
     "pytest",
 ]
@@ -27,7 +62,31 @@ docs = [
     "furo",
 ]
 
+notebooks = [
+    "jupyterlab",
+    "nbconvert",
+]
+
+dev = [
+    "pytest",
+    "build",
+    "twine",
+    "sphinx",
+    "numpydoc",
+    "furo",
+    "jupyterlab",
+    "nbconvert",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
 [tool.setuptools.package-data]
-"pyregtools.data" = ["*.png", "*.jpg", "*.jpeg"]
+"pyregtools.data" = ["*.png", "*.jpg", "*.jpeg", "*.txt"]
+
+[project.urls]
+Homepage = "https://github.com/eric-brandao/pyregtools"
+Repository = "https://github.com/eric-brandao/pyregtools"
+# Issues = "https://github.com/eric-brandao/pyregtools/issues"
+# Documentation = "YOUR_READ_THE_DOCS_URL"
+

@@ -11,3 +11,5 @@ to different inverse problems.
    examples/image_deblurring
    examples/temperature_inf_rod
    examples/sound_field_2D
+   examples/multi_exp_decay
+   examples/tomography

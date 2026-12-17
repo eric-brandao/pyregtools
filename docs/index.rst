@@ -1,14 +1,29 @@
-.. pyregtools documentation master file, created by
-   sphinx-quickstart on Thu Sep 10 11:56:40 2026.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+.. PyRegTools documentation master file.
 
 PyRegTools
 ==========
 
-PyRegTools is a Python package for regularized inverse problems,
-including regularization solvers, parameter-choice methods,
-iterative methods, and benchmark inverse problems.
+**Python tools for solving, regularizing and investigating
+discrete inverse problems.**
+
+PyRegTools is a Python package for solving discrete ill-posed inverse
+problems, with particular emphasis on regularization methods, automatic
+regularization parameter selection, and numerical investigations of
+inverse problems arising in physics and engineering.
+
+The package supports real- and complex-valued inverse problems and
+provides classical regularization techniques, iterative solvers,
+convex optimization methods, and tools for numerical analysis and
+visualization.
+
+PyRegTools also includes a collection of physically motivated benchmark
+inverse problems and accompanying Jupyter notebooks, designed to
+support numerical experimentation, algorithm validation, research,
+and education.
+
+The mathematical foundations of the implemented methods are presented
+throughout the API reference and the accompanying tutorials, together
+with practical examples and references to the relevant literature.
 
 .. toctree::
    :maxdepth: 2
@@ -16,8 +31,6 @@ iterative methods, and benchmark inverse problems.
 
    installation
    getting_started
-   theory
-   examples
 
 .. toctree::
    :maxdepth: 1
@@ -30,7 +43,13 @@ iterative methods, and benchmark inverse problems.
    api/utils
 
 .. toctree::
+   :maxdepth: 2
+   :caption: Tutorials and Examples
+
+   examples
+
+.. toctree::
    :maxdepth: 1
    :caption: Project Information
 
-   references
+   citation
